@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrito</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/estilos.css') }}">
+
+    <script src="{{ url_for('static', filename='script/script.js') }}"></script>
+</head>
+
+<body>
+
+    <h1 class="title">Carrito de Compras</h1>
+    <nav class="nav" >
+        <a class="ind"  href="/">Menu</a>
+        <a class="ind" href="/carrito">Carrito</a>
+    </nav>
+    
+    <div class="contenedor">
+
+        <table border="1">
+
+            <tr>
+                <th>Producto</th>
+                <th>Precio</th>
+                <th>Cantidad</th>
+                <th>Subtotal</th>
+                <th>Eliminar</th>
+            </tr>
+        
+            {% for producto in productos %}
+        
+            <tr>
+        
+                <td>{{ producto[1] }}</td>
+        
+                <td>
+                    ${{ "{:,.0f}".format(producto[2]).replace(",", ".") }}
+                </td>
+        
+                <td>
+        
+                    <form action="/restar_cantidad" method="POST" style="display:inline;">
+        
+                        <input
+                            type="hidden"
+                            name="id_carrito"
+                            value="{{ producto[0] }}">
+        
+                        <button type="submit">-</button>
+        
+                    </form>
+        
+                    {{ producto[3] }}
+        
+                    <form action="/sumar_cantidad" method="POST" style="display:inline;">
+        
+                        <input
+                            type="hidden"
+                            name="id_carrito"
+                            value="{{ producto[0] }}">
+        
+                        <button type="submit">+</button>
+        
+                    </form>
+        
+                </td>
+        
+                <td>
+                    ${{ "{:,.0f}".format(producto[2] * producto[3]).replace(",", ".") }}
+                </td>
+        
+                <td>
+        
+                    <form action="/eliminar_producto" method="POST">
+        
+                        <input
+                            type="hidden"
+                            name="id_carrito"
+                            value="{{ producto[0] }}">
+        
+                        <button type="submit">
+                            ❌
+                        </button>
+        
+                    </form>
+        
+                </td>
+        
+            </tr>
+        
+            {% endfor %}
+        
+        </table>
+
+    </div>
+
+    <br>
+
+    <h2 class="total">
+        Total a pagar:
+        ${{ "{:,.0f}".format(total).replace(",", ".") }}
+    </h2>
+
+    <br>
+
+    <form action="/comprar" method="POST">
+
+        <button class="fin" type="submit">
+            Finalizar compra
+        </button>
+
+    </form>
+    <br>
+
+    <form action="/" method="GET">
+
+        <button class="fin" type="submit">
+            Seguir comprando
+        </button>
+
+    </form>
+
+</body>
+</html>

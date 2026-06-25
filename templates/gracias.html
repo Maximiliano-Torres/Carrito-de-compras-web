@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compra realizada</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/estilos.css') }}">
+</head>
+
+<body>
+
+    <h1 id="mensaje-compra" class="title">¡Gracias por su compra!</h1>
+
+    <h2 class="total">
+        Su compra fue realizada correctamente.
+    </h2>
+
+    <br>
+
+    <form action="/" method="GET">
+
+        <button class="fin" type="submit">
+            Volver al menú principal
+        </button>
+
+    </form>
+
+</body>
+</html>

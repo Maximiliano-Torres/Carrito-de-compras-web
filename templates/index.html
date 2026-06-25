@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productos</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static',
+          filename='css/estilos.css') }}">
+
+    <script src="{{ url_for('static', filename='script/script.js') }}"></script>
+</head>
+
+<body>
+    <h1 class="prod">Productos</h1>
+    <nav class="nav" >
+        <a class="ind"  href="/">Menu</a>
+        <a class="ind" href="/carrito">Carrito</a>
+    </nav>
+    <section class="productos">
+
+        <article class="card">
+            <img src="{{ url_for('static', filename='img/smart_tv.webp') }}">
+            <h3>Smart tv</h3>
+            <p>$500.000</p>
+            <form action="/agregar" method="POST">
+
+                <input type="hidden" name="id_producto" value="1">
+            
+                <input type="hidden" name="cantidad" value="1">
+            
+                <button id="agregar-tv" class="btn" type="submit">
+                    Agregar al carrito
+                </button>
+            
+            </form>
+        </article>
+        
+        <article class="card">
+            <img src="{{ url_for('static', filename='img/heladera.webp') }}">
+            <h3>Heladera</h3>
+            <p>$800.000</p>
+            <form action="/agregar" method="POST">
+
+                <input type="hidden" name="id_producto" value="2">
+            
+                <input type="hidden" name="cantidad" value="1">
+            
+                <button class="btn" type="submit">
+                    Agregar al carrito
+                </button>
+            
+            </form>
+        </article>
+
+        <article class="card">
+            <img src="{{ url_for('static', filename='img/cocina.webp') }}">
+            <h3>Cocina</h3>
+            <p>$250.000</p>
+            <form action="/agregar" method="POST">
+
+                <input type="hidden" name="id_producto" value="3">
+            
+                <input type="hidden" name="cantidad" value="1">
+            
+                <button class="btn" type="submit">
+                    Agregar al carrito
+                </button>
+            
+            </form>
+        </article>
+
+        <article class="card">
+            <img src="{{ url_for('static', filename='img/bicicleta.webp') }}">
+            <h3>Bicicletas</h3>
+            <p>$410.000</p>
+            <form action="/agregar" method="POST">
+
+                <input type="hidden" name="id_producto" value="4">
+            
+                <input type="hidden" name="cantidad" value="1">
+            
+                <button class="btn" type="submit">
+                    Agregar al carrito
+                </button>
+            
+            </form>
+        </article>
+       
+        <article class="card">
+            <img src="{{ url_for('static', filename='img/ventilador.webp') }}">
+            <h3>Ventilador</h3>
+            <p>$50.000</p>
+            <form action="/agregar" method="POST">
+
+                <input type="hidden" name="id_producto" value="5">
+            
+                <input type="hidden" name="cantidad" value="1">
+            
+                <button class="btn" type="submit">
+                    Agregar al carrito
+                </button>
+            
+            </form>
+        </article>
+        
+        
+        <article class="card">
+            <img src="{{ url_for('static', filename='img/lavarropas.webp') }}">
+            <h3>Lavarropas</h3>
+            <p>$450.000</p>
+            <form action="/agregar" method="POST">
+
+                <input type="hidden" name="id_producto" value="6">
+            
+                <input type="hidden" name="cantidad" value="1">
+            
+                <button class="btn" type="submit">
+                    Agregar al carrito
+                </button>
+            
+            </form>
+        </article>
+
+        <article class="card">
+            <img src="{{ url_for('static', filename='img/aires.webp') }}">
+            <h3>Aire Acondicionado</h3>
+            <p>$650.000</p>
+            <form action="/agregar" method="POST">
+
+                <input type="hidden" name="id_producto" value="7">
+            
+                <input type="hidden" name="cantidad" value="1">
+            
+                <button class="btn" type="submit">
+                    Agregar al carrito
+                </button>
+            
+            </form>
+        </article>
+
+        <article class="card">
+            <img src="{{ url_for('static', filename='img/plancha.webp') }}">
+            <h3>Plancha</h3>
+            <p>$25.000</p>
+            <form action="/agregar" method="POST">
+
+                <input type="hidden" name="id_producto" value="8">
+            
+                <input type="hidden" name="cantidad" value="1">
+            
+                <button class="btn" type="submit">
+                    Agregar al carrito
+                </button>
+            
+            </form>
+        </article>
+
+        <article class="card">
+            <img src="{{ url_for('static', filename='img/micro.webp') }}">
+            <h3>Microondas</h3>
+            <p>$250.000</p>
+            <form action="/agregar" method="POST">
+
+                <input type="hidden" name="id_producto" value="9">
+            
+                <input type="hidden" name="cantidad" value="1">
+            
+                <button class="btn" type="submit">
+                    Agregar al carrito
+                </button>
+            
+            </form>
+        </article>
+    </section>
+</body>
+</html>
